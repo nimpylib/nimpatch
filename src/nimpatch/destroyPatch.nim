@@ -4,7 +4,7 @@ template sinceNim(ma, mi, pa): bool =
   (NimMajor, NimMinor, NimPatch) >= (ma, mi, pa)
 const Js = defined(js) or defined(wasm)
 when not Js and sinceNim(2,1,1) or
-    Js and sinceNim(2,3,2):
+    Js and sinceNim(2,2,6):
   template defdestroy*(self; Self; body){.dirty.} =
     proc `=destroy`*(self: Self) = body
 else:
